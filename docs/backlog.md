@@ -143,13 +143,8 @@ O PDF de regras (`docs/Enterprise B2B-.pdf`) só tem conteúdo nas seções 1 a 
 
 | # | Pergunta | O que a documentação já diz | O que depende da resposta | Resolve em |
 | --- | --- | --- | --- | --- |
-| P5 | O que é o "ID único de acesso" de `docs/notes.md`: um código enviado por e-mail, um link pessoal, o e-mail ou o CPF da pessoa? A entrada do varejista continua sem senha? | O PDF §2.3 diz que o varejista entra no dia da live só com o CNPJ, sem senha | A forma de entrada do varejista e a tabela de acessos | E1-03 |
-| P6 | Uma empresa, identificada pelo CNPJ, pode ser varejista de mais de uma indústria? | O original permite um varejista por CNPJ e por indústria, com condição registrada para rever a regra (ADR 0020 do original) | A separação entre a empresa e o acesso de cada pessoa | E1-03 |
-| P7 | O varejista passa a comprar produto fora de combo? | O PDF §1.1 diz que os produtos são apresentados em combos | O carrinho e a vitrine da live | E1-03 |
-| P8 | Até quando o carrinho salvo pode ser editado: só durante a live, por um prazo depois dela ou sem prazo? O carrinho salvo passa a ser o pedido, ou o varejista ainda confirma o envio? | O PDF §2.3 diz que o varejista confirma os dados antes de enviar a intenção de compra e não paga dentro da plataforma | O ciclo de vida do carrinho e do pedido | E1-03 |
-| P9 | Quando o carrinho passa a contar como abandonado? Quantos lembretes são enviados, e por qual canal? | Nada | O envio de lembrete ao varejista | E1-03 |
-| P10 | "Múltiplas transmissões ao vivo simultâneas" quer dizer várias lives ao mesmo tempo ou vários ângulos na mesma live? A conta do Panda Video é uma só, da LiveShop Turbo, ou uma por indústria? A plataforma cria a live pela API do Panda Video, ou a indústria cola o endereço? | O PDF §2.2 diz que a indústria insere a URL da transmissão no YouTube | O cadastro da live e o teste da E1-05 | E1-03 e E1-05 |
-| P11 | O comentário anônimo é anônimo para os outros espectadores, com a plataforma sabendo quem escreveu, ou é feito sem entrada nenhuma? Quem modera: a indústria, o Admin ou só o filtro de palavras? A moderação acontece antes de o comentário aparecer ou depois, removendo? | Nada | O modelo do comentário e o envio em tempo real | E1-03 |
+| P9 | Quantos lembretes de carrinho abandonado são enviados, e em que intervalo? | A resposta de 26/11/2026 definiu quando o carrinho conta como abandonado e os canais (§2.5). O número de lembretes não foi definido | O envio de lembrete ao varejista | E1-03 |
+| P10 | A plataforma cria a live pela API do Panda Video, ou a indústria cola o endereço da transmissão? | A resposta de 26/11/2026 prefere que tudo seja feito pela plataforma, se a API do Panda Video permitir, e a decisão depende do teste da E1-05. O PDF §2.2 diz que a indústria insere a URL da transmissão no YouTube | O cadastro da live | E1-05 e E1-03 |
 | P16 | O varejista só entra na live em que está cadastrado, ou entra em toda live da indústria em cuja base ele está? | Em 14/09/2026 o produto do original respondeu que "apenas alguém cadastrado naquela live possui acesso", e o código do original faz o contrário: vincula à live corrente todo varejista ativo da indústria (`docs/inventario-do-sistema-original.md`, linha 1.4) | Quem entra em cada live e a taxa de comparecimento da analytics. Dono: Tech Lead | E1-03 |
 | P17 | O combo tem lista de produtos inclusos, desconto, os dois ou nenhum? | O PDF §3.3 lista "produtos inclusos" e "desconto" como dados do combo. O original tem as tabelas de produto e de item do combo sem nenhuma tela que as use, e não tem desconto (linha 5.3 do inventário) | O cadastro do combo e o cálculo do total do carrinho. Dono: Tech Lead | E1-03 |
 | P18 | O Admin acompanha as lives e a analytics de todas as indústrias, ou só gerencia clientes e usuários? | O PDF §2.1 dá ao Admin acompanhar todas as lives, as métricas gerais e a analytics. No original o Admin só tem a tela de usuários (inventário, seção 2) | As telas e as permissões do Admin. Dono: Tech Lead | E1-03 |
@@ -160,10 +155,7 @@ O PDF de regras (`docs/Enterprise B2B-.pdf`) só tem conteúdo nas seções 1 a 
 
 | # | Pergunta | O que a documentação já diz | O que depende da resposta | Resolve em |
 | --- | --- | --- | --- | --- |
-| P12 | A entrada do Admin e da indústria é por e-mail e senha, com o token de sessão emitido pela API própria, ou por um provedor externo, como o Google ou o Amazon Cognito? | `docs/notes.md` cita OAuth 2.0 e JWT (o token assinado que identifica a sessão) | A autenticação | E1-04 |
-| P13 | O e-mail sai pelo Resend ou pelo Amazon SES? | O original usa Resend para e-mail. O WhatsApp continua pela Unnichat, resposta de 26/11/2026 (`docs/inventario-do-sistema-original.md`, linha 9.3) | O envio de notificações | E1-04 |
-| P14 | O servidor na AWS roda em EC2 ou em Fargate (o serviço que roda contêineres sem servidor próprio), descrito em Terraform como no `livequevende-ecommerce`? | `docs/notes.md` cita EC2, S3, RDS e Docker | O ambiente de homologação e o de produção | E1-04 |
-| P15 | O Redis entra como serviço da AWS (ElastiCache)? | `docs/notes.md` cita "redis, localstorage ou outras tecnologias" para o histórico do carrinho | A fila de notificações, o carrinho salvo e o envio dos comentários em tempo real | E1-04 |
+| P13 | O e-mail sai pelo Resend ou pelo Amazon SES? | O original usa Resend para e-mail. A resposta de 26/11/2026 diz que o Resend é o provável, ainda em estudo. O WhatsApp continua pela Unnichat, resposta de 26/11/2026 (`docs/inventario-do-sistema-original.md`, linha 9.3) | O envio de notificações | E1-04 |
 
 ### 2.3 Ações que dependem de terceiros
 
@@ -180,6 +172,24 @@ O PDF de regras (`docs/Enterprise B2B-.pdf`) só tem conteúdo nas seções 1 a 
 | --- | --- |
 | Nome da lista de defeitos e dívida técnica no ClickUp | A definir |
 | Nome da branch principal: o repositório local foi iniciado na `master`, e as histórias E1-06 e E1-07 usam `main` | A definir na E1-06 |
+
+
+### 2.5 Respostas de 26/11/2026 a registrar na E1-03 e na E1-04
+
+As respostas abaixo são finais. Elas ficam aqui porque o documento onde cada uma deve ser escrita ainda não existe. Cada linha sai desta tabela no PR que a escreve no documento da coluna "Registrar em".
+
+| # | Pergunta | Resposta | Registrar em |
+| --- | --- | --- | --- |
+| P5 | O que é o "ID único de acesso" de `docs/notes.md`? A entrada do varejista continua sem senha? | O varejista entra só com o CNPJ, sem senha, sem e-mail e sem nenhum outro dado. Cada entrada é gravada no banco como um acesso novo, com um ID próprio e os dados de quem entrou, como IP, localização e navegador. Assim, várias pessoas da mesma empresa entram pelo mesmo CNPJ e cada entrada pode ser rastreada | `docs/modelo-de-dominio.md` (E1-03) |
+| P6 | Uma empresa, identificada pelo CNPJ, pode ser varejista de mais de uma indústria? | Sim. A empresa compra de toda indústria em cuja base de varejistas ela esteja, por captação ou por inclusão feita pela indústria. A resposta troca a regra do ADR 0020 do original (um CNPJ por indústria) | `docs/modelo-de-dominio.md` (E1-03) |
+| P7 | O varejista passa a comprar produto fora de combo? | Sim | `docs/modelo-de-dominio.md` (E1-03) |
+| P8 | Até quando o carrinho salvo pode ser editado? O carrinho salvo passa a ser o pedido? | O varejista edita e finaliza o carrinho até o fim da live ou até a data limite que a indústria definir. Depois do prazo, o carrinho não pode mais ser finalizado e continua gravado no banco, ligado ao varejista e à intenção de compra, para análise. Só o carrinho finalizado pelo varejista vira pedido | `docs/modelo-de-dominio.md` (E1-03) |
+| P9 | Quando o carrinho passa a contar como abandonado? Por qual canal vai o lembrete? | O carrinho conta como abandonado quando não é finalizado em até 6 horas depois de criado, ou quando a live termina sem que ele tenha sido finalizado. O lembrete vai por WhatsApp e, se possível, por e-mail, e serve para o varejista finalizar o carrinho dentro do prazo da P8. O número de lembretes continua na §2.1 | `docs/modelo-de-dominio.md` (E1-03) |
+| P10 | "Múltiplas transmissões ao vivo simultâneas" quer dizer várias lives ou vários ângulos? A conta do Panda Video é da LiveShop Turbo ou de cada indústria? | Várias lives ao mesmo tempo, de indústrias diferentes. Não são vários ângulos da mesma live. A conta do Panda Video é uma só, da LiveShop Turbo. Quem cria a live continua na §2.1 | `docs/modelo-de-dominio.md` (E1-03) e `docs/integracoes/panda-video.md` (E1-05) |
+| P11 | O comentário anônimo é anônimo para quem? Quem modera, antes ou depois de publicar? | O comentário anônimo esconde o autor só dos outros participantes da live. O moderador vê quem escreveu. Quem modera é o Admin, a equipe da LiveShop Turbo que dá assistência durante a live. A moderação acontece depois da publicação. Antes da publicação, só o filtro de palavrões e de palavras inapropriadas age | `docs/modelo-de-dominio.md` (E1-03) |
+| P12 | A entrada do Admin e da indústria é por e-mail e senha, com o token emitido pela API própria, ou por um provedor externo? | E-mail e senha, com o JWT emitido pela API própria, é o obrigatório. A verificação em duas etapas e a entrada pela conta do Google (OAuth) entram se for possível, sem ser obrigatórias | `docs/stack.md` e ADR-0001 (E1-04) |
+| P14 | O servidor na AWS roda em EC2 ou em Fargate, descrito em Terraform? | Igual ao `livequevende-ecommerce`: Fargate, descrito em Terraform | `docs/stack.md` e ADR-0001 (E1-04) |
+| P15 | O Redis entra como serviço da AWS (ElastiCache)? | Não nesta versão. O Redis foi uma sugestão de `docs/notes.md` e volta a ser avaliado quando houver necessidade | `docs/stack.md` e ADR-0001 (E1-04) |
 
 ---
 
@@ -219,7 +229,7 @@ As regras do produto, as pessoas, o vocabulário e o modelo de dados estão escr
     - [ ] Cada relação diz quantos existem de cada lado, como empresa (CNPJ) → acessos → indústrias.
     - [ ] Cada estado de live, carrinho, pedido e comentário tem a transição, quem a faz e o que fica no histórico.
     - [ ] O carrinho abandonado tem definição verificável: o tempo e o evento que o marcam.
-    - [ ] As perguntas P5 a P11 da Parte 2 têm resposta ou saem como decisão em aberto com dono.
+    - [ ] As respostas de P5 a P11 da Parte 2 §2.5 estão escritas em `docs/modelo-de-dominio.md`, e as perguntas P9 e P10 da §2.1 têm resposta ou saem como decisão em aberto com dono.
 
 **F1.2 · Stack decidida e contrato do player validado**
 Cada camada da stack tem a escolha e a justificativa escritas, e o Panda Video foi testado antes de a sala da live ser escrita. A E1-05 pode ser feita junto com a E1-04, e o resultado dela entra no ADR-0001.
@@ -232,7 +242,7 @@ Cada camada da stack tem a escolha e a justificativa escritas, e o Panda Video f
     - [ ] O `docs/stack.md` tem a escolha de cada camada: web, API, banco, cache e fila, autenticação, arquivos, e-mail, WhatsApp e hospedagem.
     - [ ] O ADR-0001 registra onde mora a regra de acesso a dados: só na API, ou na API e no banco.
     - [ ] O ADR-0001 registra como o comentário e a vitrine chegam ao varejista em tempo real.
-    - [ ] As perguntas P12 a P15 da Parte 2 têm resposta.
+    - [ ] As respostas de P12, P14 e P15 da Parte 2 §2.5 estão escritas no `docs/stack.md` e no ADR-0001, e a pergunta P13 da §2.1 tem resposta.
 
 - **E1-05 · Teste da API do Panda Video com transmissões simultâneas**
   - **História:** Como equipe técnica, quero testar o Panda Video numa conta de teste antes de escrever a sala da live, para que a escolha do player se apoie em comportamento medido.
@@ -270,7 +280,7 @@ A `main` só recebe mudança por PR verificado, e o projeto roda na máquina de 
   - **História:** Como equipe técnica, quero subir web, API e banco com um comando, para que qualquer pessoa do time rode e teste o projeto do mesmo jeito na máquina dela.
   - **O que precisa ser feito:** Precisa ser criado o `compose.yaml` com os serviços do ADR-0001, pois os testes da API precisam do PostgreSQL real e o original dependia do Supabase local para isso.
   - **Critérios de aceite:**
-    - [ ] `docker compose up` sobe web, API e PostgreSQL, e o Redis se o ADR-0001 o escolher.
+    - [ ] `docker compose up` sobe web, API e PostgreSQL.
     - [ ] As migrations do banco rodam na subida.
     - [ ] Um teste da API roda contra o PostgreSQL do compose, na máquina e na verificação automática.
     - [ ] O `.env.example` lista toda variável, sem valor secreto.
