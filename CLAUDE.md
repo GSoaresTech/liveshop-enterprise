@@ -44,7 +44,7 @@ O público são as indústrias (fornecedoras de atacado ou distribuição que qu
 **Não entra:**
 
 - Pagamento, checkout e cobrança dentro da plataforma (linha 8.5).
-- Dados da Appel Home (a única indústria cliente do original) e importação em massa de representantes e de varejistas (P3; linhas 12.1 e 12.2).
+- Dados da Appel Home (a única indústria cliente do original) e importação em massa de representantes e de varejistas (P3; linhas 12.1 e 12.2). Se a importação em massa entrar no escopo depois, ela entra como origem nova da inscrição na live (R13).
 - Link do grupo VIP de WhatsApp da live (linha 4.6).
 - Convite para a live por e-mail (linha 9.7).
 - Tabela `comunicacoes` do primeiro desenho do envio por e-mail (linha 13.5).
@@ -71,10 +71,10 @@ A origem de cada regra é uma linha do `docs/inventario-do-sistema-original.md` 
 ### Isolamento
 
 - **R09** Uma indústria nunca lê nem altera dado de outra indústria. A regra vale para cada recurso: live, combo, empresa varejista, representante, carrinho, pedido e comentário. *Origem:* linha 13.1; N1-06.
-- **R10** O varejista nunca lê dado de outro varejista: vê só o número de presentes, nunca quem são. Quais lives ele alcança depende da P16, e a proposta da R13 é que ele só entre nas lives em que tem inscrição. *Origem:* linhas 7.6 e 13.1.
+- **R10** O varejista nunca lê dado de outro varejista: vê só o número de presentes, nunca quem são. Ele só entra nas lives em que a empresa dele tem inscrição (R13). *Origem:* linhas 7.6 e 13.1; P16, resposta de 30/11/2026, confirmada pelo Tech Lead em 30/11/2026.
 - **R11** O varejista recebe só o preço da própria região, ou o preço base quando o combo tem preço único, quando o varejista não tem região ou quando a região não tem preço cadastrado. A tabela das outras regiões nunca chega a ele. *Origem:* P1; linhas 5.4 e 5.5.
 - **R12** Live, combo, pedido e a ligação da empresa varejista com a indústria são sempre da mesma indústria: a empresa varejista só faz pedido de indústria em cuja base de varejistas ela está. Essa restrição fica também no banco (regra que o PostgreSQL aplica a cada gravação, mesmo que a API erre). *Origem:* P6; linhas 8.2 e 13.3.
-- **R13** A empresa varejista tem um cadastro só, e cada live em que ela quer entrar exige uma inscrição na live, feita pelo meio que a indústria ou o representante oferecem. A inscrição grava a origem, que é uma destas: representante, link geral da indústria (o formulário de captura), inclusão manual pela indústria, planilha do Google ou UTM (o parâmetro do link que diz de qual campanha o varejista veio). A inscrição tem uma origem só, e a origem nunca muda. Assim, a mesma empresa pode ter uma origem diferente em cada live, e a indústria mede de onde vem cada inscrição. *Origem:* linha 6.3; N1-01. A inscrição por live e a lista de origens: proposta do Pedro de 30/11/2026, a confirmar pelo Tech Lead.
+- **R13** A empresa varejista tem um cadastro só, e cada live em que ela quer entrar exige uma inscrição na live, feita pelo meio que a indústria ou o representante oferecem. A inscrição grava a origem, que é uma destas: representante, link geral da indústria (o formulário de captura), inclusão manual pela indústria, planilha do Google ou UTM (o parâmetro do link que diz de qual campanha o varejista veio). A inscrição tem uma origem só, e a origem nunca muda. Assim, a mesma empresa pode ter uma origem diferente em cada live, e a indústria mede de onde vem cada inscrição. A lista de origens é aberta: um meio novo de inscrição, como a importação em massa, entra como origem nova sem mudar a regra. *Origem:* linha 6.3; N1-01. A inscrição por live e a lista de origens: resposta de 30/11/2026, confirmada pelo Tech Lead em 30/11/2026.
 - **R34** Da empresa varejista da própria base, a indústria vê o nome, o CNPJ, a localização, o meio de contato, os acessos e o carrinho. Os acessos e os carrinhos que ela vê são só os das lives dela (R09). *Origem:* resposta de 30/11/2026, confirmada pelo Tech Lead em 30/11/2026.
 
 ### Carrinho e pedido
@@ -134,7 +134,6 @@ Também se gravam, sem serem dado pessoal, o nome fantasia da empresa e a UF (un
 
 Estes pontos dependem de perguntas abertas de `docs/backlog.md` ou do Tech Lead, e nenhum deles é decidido aqui:
 
-- Quem entra em cada live (P16). A proposta da R13, a inscrição em cada live, responde a P16 se o Tech Lead a confirmar.
 - O que o Admin acompanha além dos usuários (P18) e de quem é o número de suporte por WhatsApp (P19).
 - O estado do pedido, como em negociação, convertido ou cancelado (P20).
 - O preço do item avulso por região: hoje ele é único (R14), e pode passar a variar por região no futuro. O frete varia por região, e se a plataforma mostra ou calcula o frete é a P21.
@@ -155,7 +154,7 @@ Um conceito tem um nome só. A coluna "Nome em documento" vale para documento, t
 | Empresa varejista | empresa varejista | `RetailerCompany` | A empresa compradora, identificada pelo CNPJ. Pode ser varejista de mais de uma indústria (R03) | varejista (como nome de tabela, pois varejista é a pessoa do §1), cliente, lead |
 | Acesso do varejista | acesso do varejista | `RetailerAccess` | Cada entrada com o CNPJ, com código único, IP, localização e navegador (R02). Uma empresa tem vários | sessão do varejista, login do varejista, usuário varejista |
 | Link de cadastro | link de cadastro | `RegistrationLink` | O endereço em que o varejista se cadastra e se inscreve numa live. O do representante e o link geral da indústria são dois dos meios de inscrição (R13) | link de captação, link de convite |
-| Inscrição na live | inscrição na live | `LiveEnrollment` | A inscrição de uma empresa varejista numa live, com a origem dela. A empresa tem uma inscrição por live (R13, proposta) | cadastro na live, participação, captação |
+| Inscrição na live | inscrição na live | `LiveEnrollment` | A inscrição de uma empresa varejista numa live, com a origem dela. A empresa tem uma inscrição por live (R13) | cadastro na live, participação, captação |
 | Live | live | `Live` | A apresentação ao vivo de uma indústria, com título, horário, transmissão e combos | campanha, evento, sala |
 | Combo | combo | `Combo` | O conjunto de produtos que a indústria oferece numa live, com preço, que pode variar por região (R11) | kit, pacote, oferta |
 | Produto | produto | `Product` | O que a indústria vende. Pode estar num combo ou ser exposto sozinho (R14) | mercadoria, SKU, item (como nome de produto) |
