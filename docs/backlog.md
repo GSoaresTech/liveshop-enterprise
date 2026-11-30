@@ -22,7 +22,7 @@ O código da história nunca é reaproveitado. A história nova recebe o número
 
 ### 1.2 Só o que serve ao objetivo
 
-- O backlog tem apenas os épicos e as features que servem ao objetivo do produto. Enquanto o `CLAUDE.md` não existe (E1-02), o objetivo é o de `docs/notes.md`: uma plataforma de live commerce que conecta indústrias e varejistas por transmissões ao vivo, com apresentação de produtos em combos, para gerar demanda e apoiar a venda entre empresas.
+- O backlog tem apenas os épicos e as features que servem ao objetivo do produto. O objetivo é o do `CLAUDE.md` §1.
 - Os épicos não são construídos um depois do outro. Cada sprint tem um objetivo, e as histórias que entram nela são as que cumprem esse objetivo, de um ou de vários épicos (§1.5).
 - Toda feature tem uma frase que diz o que ela entrega e as histórias que a entregam, escritas no formato do §1.3. Quando as histórias de uma feature dependem umas das outras, a frase diz a ordem de construção e o motivo.
 - A história que falta para cumprir o objetivo de uma sprint é escrita na preparação do planejamento.
@@ -33,12 +33,7 @@ O código da história nunca é reaproveitado. A história nova recebe o número
 
 A história é lida por quem decide negócio e por quem implementa. Uma pessoa de negócio precisa entender qualquer história.
 
-Regras de escrita, que valem para todo documento, tarefa, branch, commit e PR, e passam para `docs/diretrizes-de-desenvolvimento.md` quando ele for criado:
-
-- Todo nome é literal: sem apelido, metáfora, jargão nem abreviação que precise de explicação. O termo técnico inevitável é explicado na primeira vez em que aparece.
-- Um conceito tem um nome só, o da tabela de vocabulário do `CLAUDE.md` (E1-02).
-- O teste do nome: quem não participou da decisão entende o nome sem abrir outro arquivo.
-- Não se usa travessão como pontuação.
+As regras de escrita e de nomes, que valem para todo documento, tarefa, branch, commit e PR, estão em `docs/diretrizes-de-desenvolvimento.md` §1. O vocabulário está no `CLAUDE.md` §4.
 
 Toda história tem quatro partes, nesta ordem:
 
@@ -143,13 +138,14 @@ O PDF de regras (`docs/Enterprise B2B-.pdf`) só tem conteúdo nas seções 1 a 
 
 | # | Pergunta | O que a documentação já diz | O que depende da resposta | Resolve em |
 | --- | --- | --- | --- | --- |
-| P9 | Quantos lembretes de carrinho abandonado são enviados, e em que intervalo? | A resposta de 26/11/2026 definiu quando o carrinho conta como abandonado e os canais (§2.5). O número de lembretes não foi definido | O envio de lembrete ao varejista | E1-03 |
+| P9 | Em que intervalo saem os lembretes de carrinho abandonado? | A indústria liga ou desliga o carrinho abandonado em cada live e escolhe os canais e o número de lembretes (`CLAUDE.md` R17, resposta de 30/11/2026). O intervalo entre os lembretes não foi definido | O envio de lembrete ao varejista. Dono: Tech Lead | E1-03 |
 | P10 | A plataforma cria a live pela API do Panda Video, ou a indústria cola o endereço da transmissão? | A resposta de 26/11/2026 prefere que tudo seja feito pela plataforma, se a API do Panda Video permitir. Em 27/11/2026 o Tech Lead confirmou que a live é aberta e gerenciada pela própria plataforma, e a criação pela API continua dependendo do teste da E1-05. O PDF §2.2 diz que a indústria insere a URL da transmissão no YouTube | O cadastro da live | E1-05 e E1-03 |
-| P16 | O varejista só entra na live em que está cadastrado, ou entra em toda live da indústria em cuja base ele está? | Em 14/09/2026 o produto do original respondeu que "apenas alguém cadastrado naquela live possui acesso", e o código do original faz o contrário: vincula à live corrente todo varejista ativo da indústria (`docs/inventario-do-sistema-original.md`, linha 1.4) | Quem entra em cada live e a taxa de comparecimento da analytics. Dono: Tech Lead | E1-03 |
-| P17 | O combo tem lista de produtos inclusos, desconto, os dois ou nenhum? | O PDF §3.3 lista "produtos inclusos" e "desconto" como dados do combo. O original tem as tabelas de produto e de item do combo sem nenhuma tela que as use, e não tem desconto (linha 5.3 do inventário) | O cadastro do combo e o cálculo do total do carrinho. Dono: Tech Lead | E1-03 |
+| P16 | O varejista só entra na live em que está cadastrado, ou entra em toda live da indústria em cuja base ele está? | Em 14/09/2026 o produto do original respondeu que "apenas alguém cadastrado naquela live possui acesso", e o código do original faz o contrário: vincula à live corrente todo varejista ativo da indústria (`docs/inventario-do-sistema-original.md`, linha 1.4). Proposta do Pedro de 30/11/2026, a confirmar pelo Tech Lead: cada live exige uma inscrição da empresa varejista, e ela só entra nas lives em que tem inscrição (`CLAUDE.md` R13) | Quem entra em cada live e a taxa de comparecimento da analytics. Dono: Tech Lead | E1-03 |
 | P18 | O Admin acompanha as lives e a analytics de todas as indústrias, ou só gerencia clientes e usuários? | O PDF §2.1 dá ao Admin acompanhar todas as lives, as métricas gerais e a analytics. No original o Admin só tem a tela de usuários (inventário, seção 2) | As telas e as permissões do Admin. Dono: Tech Lead | E1-03 |
 | P19 | O número de WhatsApp do botão de suporte da sala da live é da LiveShop Turbo, da indústria ou de cada live? | No original o número está escrito no código, sem dizer de quem é (linha 7.8 do inventário) | Onde o número é cadastrado. Dono: Tech Lead | E1-03 |
 | P20 | A indústria marca o andamento de cada pedido, como em negociação, convertido ou cancelado? | O original tem esses estados no banco, e nenhuma tela os muda (linhas 8.3 e 8.4 do inventário) | O ciclo de vida do pedido. Dono: Tech Lead | E1-03 |
+| P21 | A plataforma mostra ou calcula o frete do pedido? | Resposta do Pedro de 30/11/2026: o frete varia por região, e o preço do produto não varia. O inventário não tem frete, e a plataforma não tem pagamento (`CLAUDE.md` R20) | O total do carrinho e do pedido e o cadastro da indústria. Dono: Tech Lead | E1-03 |
+| P22 | Como atender o pedido de um titular para apagar os próprios dados? | A `CLAUDE.md` R08 diz que nenhum dado de usuário é apagado. Direção do Pedro de 30/11/2026: o cadastro continua no banco, e só os dados pessoais sensíveis dele são apagados. Quais são esses dados será discutido com o Tech Lead | Quais colunas a exclusão apaga e a redação da R08. Dono: Tech Lead | E1-03 |
 
 ### 2.2 Perguntas técnicas
 
@@ -174,22 +170,23 @@ O PDF de regras (`docs/Enterprise B2B-.pdf`) só tem conteúdo nas seções 1 a 
 | Nome da branch principal: o repositório local foi iniciado na `master`, e as histórias E1-06 e E1-07 usam `main` | A definir na E1-06 |
 
 
-### 2.5 Respostas de 26/11/2026 a registrar na E1-03 e na E1-04
+### 2.5 Respostas a registrar na E1-03 e na E1-04
 
-As respostas abaixo são finais e foram confirmadas pelo Tech Lead em 27/11/2026. Elas ficam aqui porque o documento onde cada uma deve ser escrita ainda não existe. Cada linha sai desta tabela no PR que a escreve no documento da coluna "Registrar em".
+As respostas abaixo são finais. As de 26/11/2026 foram confirmadas pelo Tech Lead em 27/11/2026, e a linha reescrita ou acrescentada depois diz a própria data e a situação. Elas ficam aqui porque o documento onde cada uma deve ser escrita ainda não existe. Cada linha sai desta tabela no PR que a escreve no documento da coluna "Registrar em".
 
 | # | Pergunta | Resposta | Registrar em |
 | --- | --- | --- | --- |
 | P5 | O que é o "ID único de acesso" de `docs/notes.md`? A entrada do varejista continua sem senha? | O varejista entra só com o CNPJ, sem senha, sem e-mail e sem nenhum outro dado. Cada entrada é gravada no banco como um acesso novo, com um ID próprio e os dados de quem entrou, como IP, localização e navegador. Assim, várias pessoas da mesma empresa entram pelo mesmo CNPJ e cada entrada pode ser rastreada | `docs/modelo-de-dominio.md` (E1-03) |
 | P6 | Uma empresa, identificada pelo CNPJ, pode ser varejista de mais de uma indústria? | Sim. A empresa compra de toda indústria em cuja base de varejistas ela esteja, por captação ou por inclusão feita pela indústria. A resposta troca a regra do ADR 0020 do original (um CNPJ por indústria) | `docs/modelo-de-dominio.md` (E1-03) |
 | P7 | O varejista passa a comprar produto fora de combo? | Sim. O pedido não é feito só por combo: o varejista também pede item avulso, na quantidade que escolher | `docs/modelo-de-dominio.md` (E1-03) |
-| P8 | Até quando o carrinho salvo pode ser editado? O carrinho salvo passa a ser o pedido? | O varejista edita e finaliza o carrinho até o fim da live ou até a data limite que a indústria definir. Depois do prazo, o carrinho não pode mais ser finalizado e continua gravado no banco, ligado ao varejista e à intenção de compra, para análise. Só o carrinho finalizado pelo varejista vira pedido | `docs/modelo-de-dominio.md` (E1-03) |
-| P9 | Quando o carrinho passa a contar como abandonado? Por qual canal vai o lembrete? | O carrinho conta como abandonado quando não é finalizado em até 6 horas depois de criado, ou quando a live termina sem que ele tenha sido finalizado. O lembrete vai por WhatsApp e, se possível, por e-mail, e serve para o varejista finalizar o carrinho dentro do prazo da P8. O número de lembretes continua na §2.1 | `docs/modelo-de-dominio.md` (E1-03) |
+| P8 | Até quando o carrinho salvo pode ser editado? O carrinho salvo passa a ser o pedido? | O varejista edita e finaliza o carrinho até o prazo: por padrão, 6 horas depois do fim da live. A indústria pode definir uma data limite de até 7 dias depois do fim da live, que vale no lugar do prazo padrão. Depois do prazo, o carrinho não pode mais ser finalizado e continua gravado no banco, ligado ao acesso do varejista e à live, para análise. Só o carrinho finalizado pelo varejista vira pedido. Prazo reescrito em 30/11/2026, confirmada pelo Tech Lead em 30/11/2026 | `docs/modelo-de-dominio.md` (E1-03) |
+| P9 | Quando o carrinho passa a contar como abandonado? Por qual canal vai o lembrete? | A indústria liga ou desliga o carrinho abandonado em cada live. Ligado, o carrinho conta como abandonado na metade do período entre o fim da live e o prazo da P8 (com o prazo padrão, 3 horas depois do fim da live), ou num momento que a indústria escolher antes do prazo. A indústria escolhe os canais (WhatsApp e e-mail) e o número de lembretes, e a tela mostra o custo e as consequências da escolha. O lembrete serve para o varejista finalizar o carrinho dentro do prazo da P8. O intervalo continua na §2.1. Resposta reescrita em 30/11/2026, a confirmar pelo Tech Lead | `docs/modelo-de-dominio.md` (E1-03) |
 | P10 | "Múltiplas transmissões ao vivo simultâneas" quer dizer várias lives ou vários ângulos? A conta do Panda Video é da LiveShop Turbo ou de cada indústria? | Várias lives ao mesmo tempo, de indústrias diferentes. Não são vários ângulos da mesma live. A conta do Panda Video é uma só, da LiveShop Turbo. Quem cria a live continua na §2.1 | `docs/modelo-de-dominio.md` (E1-03) e `docs/integracoes/panda-video.md` (E1-05) |
-| P11 | O comentário anônimo é anônimo para quem? Quem modera, antes ou depois de publicar? | O comentário anônimo esconde o autor só dos outros participantes da live. O moderador vê quem escreveu. Quem modera é o Admin, a equipe da LiveShop Turbo que dá assistência durante a live. A moderação acontece depois da publicação. Antes da publicação, só o filtro de palavrões e de palavras inapropriadas age | `docs/modelo-de-dominio.md` (E1-03) |
+| P11 | O comentário anônimo é anônimo para quem? Quem modera, antes ou depois de publicar? | O comentário anônimo esconde o autor só dos outros participantes da live. O moderador vê quem escreveu. Quem modera é o Admin, a equipe da LiveShop Turbo que dá assistência durante a live. A moderação acontece depois da publicação. Antes da publicação, só o filtro de palavrões e de palavras inapropriadas age. Em 30/11/2026, confirmado pelo Tech Lead em 30/11/2026: o usuário da indústria dona da live também vê o autor (`CLAUDE.md` R26) | `docs/modelo-de-dominio.md` (E1-03) |
 | P12 | A entrada do Admin e da indústria é por e-mail e senha, com o token emitido pela API própria, ou por um provedor externo? | E-mail e senha, com o JWT emitido pela API própria, é o obrigatório. Os novos usuários da indústria são cadastrados e convidados pelo Admin, como no original (`docs/inventario-do-sistema-original.md`, linhas 1.5, 2.2 e 2.3). A verificação em duas etapas e a entrada pela conta do Google (OAuth) entram se for possível, sem ser obrigatórias | `docs/stack.md` e ADR-0001 (E1-04) |
 | P14 | O servidor na AWS roda em EC2 ou em Fargate, descrito em Terraform? | Igual ao `livequevende-ecommerce`: Fargate, descrito em Terraform | `docs/stack.md` e ADR-0001 (E1-04) |
 | P15 | O Redis entra como serviço da AWS (ElastiCache)? | Não nesta versão. O Redis foi uma sugestão de `docs/notes.md` e volta a ser avaliado quando houver necessidade | `docs/stack.md` e ADR-0001 (E1-04) |
+| P17 | O combo tem lista de produtos inclusos, desconto, os dois ou nenhum? | Os dois: o combo tem produtos, e cada produto pode ter no combo um desconto próprio sobre o preço único dele (`CLAUDE.md` R14). Resposta de 30/11/2026, confirmada pelo Tech Lead em 30/11/2026 | `docs/modelo-de-dominio.md` (E1-03) |
 
 ---
 
@@ -229,7 +226,7 @@ As regras do produto, as pessoas, o vocabulário e o modelo de dados estão escr
     - [ ] Cada relação diz quantos existem de cada lado, como empresa (CNPJ) → acessos → indústrias.
     - [ ] Cada estado de live, carrinho, pedido e comentário tem a transição, quem a faz e o que fica no histórico.
     - [ ] O carrinho abandonado tem definição verificável: o tempo e o evento que o marcam.
-    - [ ] As respostas de P5 a P11 da Parte 2 §2.5 estão escritas em `docs/modelo-de-dominio.md`, e as perguntas P9 e P10 da §2.1 têm resposta ou saem como decisão em aberto com dono.
+    - [ ] As respostas de P5 a P11 e a da P17 da Parte 2 §2.5 estão escritas em `docs/modelo-de-dominio.md`, e as perguntas P9 e P10 da §2.1 têm resposta ou saem como decisão em aberto com dono.
 
 **F1.2 · Stack decidida e contrato do player validado**
 Cada camada da stack tem a escolha e a justificativa escritas, e o Panda Video foi testado antes de a sala da live ser escrita. A E1-05 pode ser feita junto com a E1-04, e o resultado dela entra no ADR-0001.
