@@ -38,12 +38,16 @@ cp .env.example .env   # ajuste DATABASE_URL, no formato postgresql+asyncpg://..
 | Para quê | Comando |
 | --- | --- |
 | Instalar as dependências do `uv.lock` | `uv sync --frozen` |
+| Conferir se o `uv.lock` está em dia com o `pyproject.toml` | `uv lock --check` |
 | Rodar a API | `uv run fastapi dev main.py` |
 | Testar | `uv run pytest` |
 | Lint | `uv run ruff check .` |
 | Formatação | `uv run ruff format --check .` |
 | Tipos | `uv run mypy .` |
+| Build (importa o app e gera o esquema OpenAPI) | `uv run python -c "from main import app; app.openapi()"` |
 | Aplicar as migrations | `uv run alembic upgrade head` |
+
+A verificação automática (`.github/workflows/api.yml`) roda em todo PR e em todo push na `main`, de dentro de `apps/api`: `uv lock --check`, `uv sync --frozen`, lint, formatação, tipos, teste e build, nessa ordem. O job se chama `api-checks`, e é esse nome que o Tech Lead marca como verificação obrigatória. O Python vem de `apps/api/.python-version` e as dependências vêm do `uv.lock` congelado. As dependências diretas ficam em versão exata (`==`) no `pyproject.toml`.
 
 O `.env` não é versionado. O `alembic.ini` não tem URL: o Alembic e a API leem `DATABASE_URL` pelo mesmo `core/settings.py`.
 
