@@ -11,7 +11,7 @@
 | E1-03 | Modelo de domínio e ciclos de vida | aberta |
 | E1-04 | Requisitos que guiam a stack e escolha da stack registrada em ADR | aberta |
 | E1-05 | Teste da API do Panda Video com transmissões simultâneas | aberta |
-| E1-06 | Repositório no GitHub com a branch main protegida | aberta |
+| E1-06 | Repositório no GitHub com a branch main protegida | entregue |
 | E1-07 | Monorepo com web e API, com lint, build e teste na verificação automática | aberta |
 | E1-08 | Ambiente local completo com Docker Compose | aberta |
 | E1-09 | Validação do caminho com o time de desenvolvimento | aberta |
