@@ -16,7 +16,7 @@ Todo documento do repositório está nesta lista. Quem cria um documento acresce
 | [`docs/registro-de-codigos-de-historia.md`](docs/registro-de-codigos-de-historia.md) | Todo código de história já usado, com o estado de cada um, para nenhum código ser reaproveitado |
 | [`docs/adr/README.md`](docs/adr/README.md) | Quando uma decisão vira registro de decisão (ADR) e em que formato |
 | [`docs/inventario-do-sistema-original.md`](docs/inventario-do-sistema-original.md) | As funções do LiveShop Enterprise original, cada uma com a decisão de manter, mudar ou retirar aprovada pelo Tech Lead em 27/11/2026, as respostas de P1 a P4 (26/11/2026) e o que foi feito só para a campanha Appel Home |
-| [`CLAUDE.md`](CLAUDE.md) | O objetivo, as pessoas, o escopo, as regras inegociáveis do domínio, os dados pessoais gravados e o vocabulário do produto |
+| [`CLAUDE.md`](CLAUDE.md) | O objetivo, as pessoas, o escopo, as regras inegociáveis do domínio, os dados pessoais gravados e o vocabulário do produto, aprovados pelo Tech Lead em 01/12/2026. A parte de regra marcada "a confirmar pelo Tech Lead" continua aberta |
 | [`docs/diretrizes-de-desenvolvimento.md`](docs/diretrizes-de-desenvolvimento.md) | A regra de escrita e de nomes e a tabela com o que o teste de cada regra inegociável prova |
 | [`docs/notes.md`](docs/notes.md) | O objetivo do projeto, a stack pedida e as mudanças em relação ao LiveShop Enterprise original |
 | [`docs/Enterprise B2B-.pdf`](docs/Enterprise%20B2B-.pdf) | O documento de regras de negócio recebido. Só as seções 1 a 3 têm conteúdo |

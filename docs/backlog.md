@@ -46,7 +46,7 @@ Toda história tem quatro partes, nesta ordem:
 
 A história se explica sozinha. Referência a outro documento é complemento e nunca substitui a explicação.
 
-**As pessoas deste produto** (conforme `docs/Enterprise B2B-.pdf` §2; a lista é confirmada na E1-02):
+**As pessoas deste produto** (conforme `docs/Enterprise B2B-.pdf` §2; o que cada pessoa faz e pode está no `CLAUDE.md` §1):
 
 | Pessoa | Quem é |
 | --- | --- |
@@ -207,16 +207,7 @@ Lista separada das histórias. Cada linha diz o que acontece, o impacto e do que
 **Objetivo:** deixar escritos e verificados o produto, a stack e o repositório, para que a primeira história de produto comece sem decisão em aberto que mude o banco, a API ou a entrada do varejista.
 
 **F1.1 · Produto definido por escrito**
-As regras do produto, as pessoas, o vocabulário e o modelo de dados estão escritos e confirmados pelo Tech Lead. As histórias são construídas na ordem E1-02 e E1-03, pois o modelo de dados usa os nomes do vocabulário do `CLAUDE.md` §4. Elas partem de `docs/inventario-do-sistema-original.md`, que diz o que entra do sistema original.
-
-- **E1-02 · Objetivo, perfis, regras inegociáveis e vocabulário do produto**
-  - **História:** Como equipe técnica, quero o objetivo, as pessoas, as regras que não podem falhar e o nome de cada conceito escritos, para que cada regra tenha um teste que a prove e cada conceito tenha um nome só.
-  - **O que precisa ser feito:** Precisam ser preenchidos o `CLAUDE.md` §1 a §4 e a tabela de provas de `docs/diretrizes-de-desenvolvimento.md`, pois o original usa "intenção de compra", "pedido" e "carrinho" para conceitos que se sobrepõem, e um nome gravado no banco é caro de trocar.
-  - **Critérios de aceite:**
-    - [ ] O `CLAUDE.md` §1 tem o objetivo e as pessoas: Admin, Indústria, Varejista e Representante (sem acesso à plataforma, conforme a resposta da P4 de 26/11/2026).
-    - [ ] O `CLAUDE.md` §3 lista as regras inegociáveis, numeradas, e cada uma tem uma linha na tabela de provas.
-    - [ ] O `CLAUDE.md` §3 diz qual dado pessoal o produto grava (CNPJ, e-mail, telefone, comentário).
-    - [ ] O `CLAUDE.md` §4 tem um nome por conceito, em documento e no código.
+As regras do produto, as pessoas, o vocabulário e o modelo de dados estão escritos e confirmados pelo Tech Lead. O modelo de dados da E1-03 usa os nomes do vocabulário do `CLAUDE.md` §4 e parte de `docs/inventario-do-sistema-original.md`, que diz o que entra do sistema original.
 
 - **E1-03 · Modelo de domínio e ciclos de vida**
   - **História:** Como equipe técnica, quero as entidades, as relações e os estados escritos, para que o banco nasça com as restrições certas.
