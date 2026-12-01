@@ -156,7 +156,6 @@ O PDF de regras (`docs/Enterprise B2B-.pdf`) só tem conteúdo nas seções 1 a 
 
 | Ação | Quem faz | Quando |
 | --- | --- | --- |
-| Criar o repositório no GitHub e a proteção da `main` | Tech Lead | Na E1-06, antes do primeiro PR |
 | Definir a pasta e as listas de sprint deste projeto no ClickUp | Tech Lead | Antes do planejamento da primeira sprint |
 | Conseguir um token da API do ClickUp com permissão de criar tarefa na lista do projeto | Tech Lead | Antes da segunda leva de histórias |
 | Abrir a conta de teste no Panda Video | Tech Lead | Antes do início da E1-05 |
@@ -166,7 +165,7 @@ O PDF de regras (`docs/Enterprise B2B-.pdf`) só tem conteúdo nas seções 1 a 
 | Decisão | Situação |
 | --- | --- |
 | Nome da lista de defeitos e dívida técnica no ClickUp | A definir |
-| Nome da branch principal: o repositório local foi iniciado na `master`, e as histórias E1-06 e E1-07 usam `main` | A definir na E1-06 |
+| Se a proteção da `main` vale também para o administrador do repositório. Hoje a opção que impede a exceção do administrador está desligada, e ele pode ignorar a proteção (`docs/fluxo-de-git.md` §1) | A definir pelo Tech Lead |
 
 
 ### 2.5 Respostas a registrar na E1-03 e na E1-04
@@ -242,17 +241,7 @@ Cada camada da stack tem a escolha e a justificativa escritas, e o Panda Video f
     - [ ] O `docs/integracoes/panda-video.md` registra as rotas usadas, a autenticação, os eventos de estado da live e os limites do plano.
 
 **F1.3 · Repositório e projeto verificados**
-A `main` só recebe mudança por PR verificado, e o projeto roda na máquina de qualquer pessoa do time. As histórias são construídas na ordem E1-06, E1-07 e E1-08, pois a verificação da E1-07 só bloqueia o merge com a proteção da E1-06, e o Docker Compose da E1-08 sobe o projeto da E1-07.
-
-- **E1-06 · Repositório no GitHub com a branch main protegida**
-  - **História:** Como equipe técnica, quero que a `main` só receba mudança por PR verificado e revisado, para que nenhuma mudança fora das regras de `docs/fluxo-de-git.md` chegue ao histórico.
-  - **O que precisa ser feito:** Precisam ser criados o repositório no GitHub e a proteção da `main`, pois a verificação automática só bloqueia o merge quando está marcada como obrigatória.
-  - **Critérios de aceite:**
-    - [ ] O repositório existe no GitHub, com a organização e o nome registrados no `README.md`.
-    - [ ] A `main` recusa push direto.
-    - [ ] O PR só é mesclado com a verificação aprovada e a aprovação de uma pessoa diferente do autor.
-    - [ ] Só o merge por rebase está habilitado.
-    - [ ] A branch é apagada depois do merge.
+A `main` só recebe mudança por PR verificado, e o projeto roda na máquina de qualquer pessoa do time. A E1-07 vem antes da E1-08, pois o Docker Compose da E1-08 sobe o projeto da E1-07.
 
 - **E1-07 · Monorepo com web e API, com lint, build e teste na verificação automática**
   - **História:** Como equipe técnica, quero o projeto criado na stack do ADR-0001 com lint, build e teste em todo PR, para que o primeiro código de produto já entre verificado.
@@ -262,6 +251,7 @@ A `main` só recebe mudança por PR verificado, e o projeto roda na máquina de 
     - [ ] As dependências estão em versão exata, e a verificação instala o arquivo de trava de versões congelado.
     - [ ] A rota `/health` da API responde e tem teste.
     - [ ] O lint, a checagem de tipos, o teste e o build da web e da API rodam em todo PR.
+    - [ ] A verificação automática está marcada como obrigatória na proteção da `main`, e o PR com a verificação reprovada não é mesclado.
     - [ ] Os comandos estão no `README.md`.
 
 - **E1-08 · Ambiente local completo com Docker Compose**

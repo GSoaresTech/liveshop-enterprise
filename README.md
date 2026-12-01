@@ -4,6 +4,8 @@ Plataforma de live commerce da LiveShop Turbo para o mercado B2B. A indústria a
 
 O projeto reescreve o LiveShop Enterprise original ([`GSoaresTech/liveshop-enterprise-v1`](https://github.com/GSoaresTech/liveshop-enterprise-v1)) com API e banco próprios, sem o Supabase. As mudanças em relação ao original estão em [`docs/notes.md`](docs/notes.md).
 
+O repositório deste projeto é o [`GSoaresTech/liveshop-enterprise`](https://github.com/GSoaresTech/liveshop-enterprise): conta `GSoaresTech`, repositório `liveshop-enterprise`. Como a mudança chega à `main` está em [`docs/fluxo-de-git.md`](docs/fluxo-de-git.md).
+
 **Estado atual:** fase de planejamento. O repositório contém o documento de regras recebido, as anotações das mudanças e o backlog do primeiro épico. Ainda não há código de produto. As histórias abertas estão em [`docs/backlog.md`](docs/backlog.md).
 
 ## Documentos
@@ -17,11 +19,12 @@ Todo documento do repositório está nesta lista. Quem cria um documento acresce
 | [`docs/adr/README.md`](docs/adr/README.md) | Quando uma decisão vira registro de decisão (ADR) e em que formato |
 | [`docs/inventario-do-sistema-original.md`](docs/inventario-do-sistema-original.md) | As funções do LiveShop Enterprise original, cada uma com a decisão de manter, mudar ou retirar aprovada pelo Tech Lead em 27/11/2026, as respostas de P1 a P4 (26/11/2026) e o que foi feito só para a campanha Appel Home |
 | [`CLAUDE.md`](CLAUDE.md) | O objetivo, as pessoas, o escopo, as regras inegociáveis do domínio, os dados pessoais gravados e o vocabulário do produto, aprovados pelo Tech Lead em 01/12/2026. A parte de regra marcada "a confirmar pelo Tech Lead" continua aberta |
+| [`docs/fluxo-de-git.md`](docs/fluxo-de-git.md) | Como a mudança chega à `main`: branch, commit, PR, merge por rebase, proteção da `main` e autoria |
 | [`docs/diretrizes-de-desenvolvimento.md`](docs/diretrizes-de-desenvolvimento.md) | A regra de escrita e de nomes e a tabela com o que o teste de cada regra inegociável prova |
 | [`docs/notes.md`](docs/notes.md) | O objetivo do projeto, a stack pedida e as mudanças em relação ao LiveShop Enterprise original |
 | [`docs/Enterprise B2B-.pdf`](docs/Enterprise%20B2B-.pdf) | O documento de regras de negócio recebido. Só as seções 1 a 3 têm conteúdo |
 
-Os documentos seguintes são criados pelas histórias do É1: `docs/modelo-de-dominio.md` (E1-03), `docs/stack.md` e o ADR-0001 (E1-04), `docs/integracoes/panda-video.md` (E1-05) e `docs/fluxo-de-git.md` (E1-06).
+Os documentos seguintes são criados pelas histórias do É1: `docs/modelo-de-dominio.md` (E1-03), `docs/stack.md` e o ADR-0001 (E1-04) e `docs/integracoes/panda-video.md` (E1-05).
 
 ## API (`apps/api`)
 
