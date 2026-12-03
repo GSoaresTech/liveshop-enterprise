@@ -6,8 +6,8 @@
 
 - O repositório é o [`GSoaresTech/liveshop-enterprise`](https://github.com/GSoaresTech/liveshop-enterprise), e a `main` é o ramo padrão.
 - A `main` é a única branch permanente.
-- A `main` é protegida: só recebe mudança por PR, com a aprovação de uma pessoa diferente do autor. A verificação automática passa a ser obrigatória na E1-07, que cria a primeira verificação.
-- A proteção ainda tem exceção para o administrador do repositório, que pode ignorá-la. Se a exceção continua é uma decisão em aberto (`docs/backlog.md` §2.4).
+- A `main` é protegida: só recebe mudança por PR, com a aprovação de uma pessoa diferente do autor. A verificação automática da API (`api-checks`) é obrigatória desde 03/12/2026, e a verificação da web passa a ser obrigatória na E1-07, que a cria.
+- A proteção tem exceção para o administrador do repositório, que pode ignorá-la. A exceção continua por decisão do Tech Lead de 03/12/2026.
 - Todo trabalho acontece em branch curta, criada a partir da `main`.
 - O histórico da `main` é linear a partir do PR #5, o primeiro mesclado por rebase. Os PRs #1 a #3 entraram com commit de merge antes de a regra existir, e esses commits continuam no histórico, porque tirá-los exigiria reescrever a `main`.
 
