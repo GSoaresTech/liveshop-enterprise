@@ -4,6 +4,14 @@ __pycache__
 /apps/api/.claude/
 /apps/api/.agents/
 
+# Web
+node_modules
+.next
+coverage
+next-env.d.ts
+*.tsbuildinfo
+.pnpm-store
+
 # Planner
 /reports
 /local
