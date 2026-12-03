@@ -70,7 +70,7 @@ cd apps/web
 | Tipos | `pnpm typecheck` |
 | Build | `pnpm build` |
 
-A verificação automática (`.github/workflows/web.yml`) roda em todo PR e em todo push na `main`, de dentro de `apps/web`: `pnpm install --frozen-lockfile`, lint, tipos, teste e build, nessa ordem. O job se chama `web-checks`, e é esse nome que o Tech Lead marca como verificação obrigatória. O Node vem de `apps/web/.nvmrc`, o `pnpm` vem do `packageManager` e as dependências vêm do `pnpm-lock.yaml` congelado. As dependências diretas ficam em versão exata, sem `^` nem `~`, no `package.json`.
+A verificação automática (`.github/workflows/web.yml`) roda em todo PR e em todo push na `main`, de dentro de `apps/web`: `pnpm install --frozen-lockfile`, lint, tipos, teste e build, nessa ordem. O job se chama `web-checks` e é verificação obrigatória na proteção da `main` desde 03/12/2026. O Node vem de `apps/web/.nvmrc`, o `pnpm` vem do `packageManager` e as dependências vêm do `pnpm-lock.yaml` congelado. As dependências diretas ficam em versão exata, sem `^` nem `~`, no `package.json`.
 
 ## Pastas que não são versionadas
 
