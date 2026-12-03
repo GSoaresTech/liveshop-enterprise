@@ -22,10 +22,11 @@ Todo documento do repositório está nesta lista. Quem cria um documento acresce
 | [`CLAUDE.md`](CLAUDE.md) | O objetivo, as pessoas, o escopo, as regras inegociáveis do domínio, os dados pessoais gravados e o vocabulário do produto, aprovados pelo Tech Lead em 01/12/2026. A parte de regra marcada "a confirmar pelo Tech Lead" continua aberta |
 | [`docs/fluxo-de-git.md`](docs/fluxo-de-git.md) | Como a mudança chega à `main`: branch, commit, PR, merge por rebase, proteção da `main` e autoria |
 | [`docs/diretrizes-de-desenvolvimento.md`](docs/diretrizes-de-desenvolvimento.md) | A regra de escrita e de nomes e a tabela com o que o teste de cada regra inegociável prova |
+| [`docs/modelo-de-dominio.md`](docs/modelo-de-dominio.md) | As entidades, as relações com a quantidade de cada lado, os estados de live, carrinho, pedido e comentário, a definição de carrinho abandonado e as decisões em aberto do modelo |
 | [`docs/notes.md`](docs/notes.md) | O objetivo do projeto, a stack pedida e as mudanças em relação ao LiveShop Enterprise original |
 | [`docs/Enterprise B2B-.pdf`](docs/Enterprise%20B2B-.pdf) | O documento de regras de negócio recebido. Só as seções 1 a 3 têm conteúdo |
 
-Os documentos seguintes são criados pelas histórias do É1: `docs/modelo-de-dominio.md` (E1-03) e `docs/integracoes/panda-video.md` (E1-05).
+Os documentos seguintes são criados pelas histórias do É1: `docs/integracoes/panda-video.md` (E1-05).
 
 ## API (`apps/api`)
 
