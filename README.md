@@ -53,6 +53,25 @@ A verificação automática (`.github/workflows/api.yml`) roda em todo PR e em t
 
 O `.env` não é versionado. O `alembic.ini` não tem URL: o Alembic e a API leem `DATABASE_URL` pelo mesmo `core/settings.py`.
 
+## Web (`apps/web`)
+
+Requer o Node na versão do `apps/web/.nvmrc` e o [`pnpm`](https://pnpm.io/). Um gerenciador de versões que lê esse arquivo instala a versão certa (`fnm use` ou `nvm use`, de dentro de `apps/web`). O `pnpm` troca sozinho para a versão do campo `packageManager` do `package.json`. Todos os comandos rodam de dentro de `apps/web`.
+
+```bash
+cd apps/web
+```
+
+| Para quê | Comando |
+| --- | --- |
+| Instalar as dependências do `pnpm-lock.yaml` | `pnpm install --frozen-lockfile` |
+| Rodar a web | `pnpm exec next dev` |
+| Testar | `pnpm test` |
+| Lint | `pnpm lint` |
+| Tipos | `pnpm typecheck` |
+| Build | `pnpm build` |
+
+A verificação automática (`.github/workflows/web.yml`) roda em todo PR e em todo push na `main`, de dentro de `apps/web`: `pnpm install --frozen-lockfile`, lint, tipos, teste e build, nessa ordem. O job se chama `web-checks`, e é esse nome que o Tech Lead marca como verificação obrigatória. O Node vem de `apps/web/.nvmrc`, o `pnpm` vem do `packageManager` e as dependências vêm do `pnpm-lock.yaml` congelado. As dependências diretas ficam em versão exata, sem `^` nem `~`, no `package.json`.
+
 ## Pastas que não são versionadas
 
 | Pasta | Para que serve |
