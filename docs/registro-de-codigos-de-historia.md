@@ -8,8 +8,8 @@
 | --- | --- | --- |
 | E1-01 | Inventário das funções do LiveShop Enterprise original com a decisão de manter, mudar ou retirar cada uma | entregue |
 | E1-02 | Objetivo, perfis, regras inegociáveis e vocabulário do produto | entregue |
-| E1-03 | Modelo de domínio e ciclos de vida | aberta |
-| E1-04 | Requisitos que guiam a stack e escolha da stack registrada em ADR | aberta |
+| E1-03 | Modelo de domínio e ciclos de vida | entregue |
+| E1-04 | Requisitos que guiam a stack e escolha da stack registrada em ADR | entregue |
 | E1-05 | Teste da API do Panda Video com transmissões simultâneas | aberta |
 | E1-06 | Repositório no GitHub com a branch main protegida | entregue |
 | E1-07 | Monorepo com web e API, com lint, build e teste na verificação automática | aberta |

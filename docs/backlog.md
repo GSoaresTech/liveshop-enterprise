@@ -167,7 +167,7 @@ O PDF de regras (`docs/Enterprise B2B-.pdf`) só tem conteúdo nas seções 1 a 
 | Se a proteção da `main` vale também para o administrador do repositório. Hoje a opção que impede a exceção do administrador está desligada, e ele pode ignorar a proteção (`docs/fluxo-de-git.md` §1) | A definir pelo Tech Lead |
 
 
-### 2.5 Respostas a registrar na E1-03 e na E1-04
+### 2.5 Respostas a registrar na E1-05
 
 As respostas abaixo são finais. As de 26/11/2026 foram confirmadas pelo Tech Lead em 27/11/2026, e a linha reescrita ou acrescentada depois diz a própria data e a situação. Elas ficam aqui porque o documento onde cada uma deve ser escrita ainda não existe. Cada linha sai desta tabela no PR que a escreve no documento da coluna "Registrar em".
 
@@ -193,31 +193,8 @@ Lista separada das histórias. Cada linha diz o que acontece, o impacto e do que
 
 **Objetivo:** deixar escritos e verificados o produto, a stack e o repositório, para que a primeira história de produto comece sem decisão em aberto que mude o banco, a API ou a entrada do varejista.
 
-**F1.1 · Produto definido por escrito**
-As regras do produto, as pessoas, o vocabulário e o modelo de dados estão escritos e confirmados pelo Tech Lead. O modelo de dados da E1-03 usa os nomes do vocabulário do `CLAUDE.md` §4 e parte de `docs/inventario-do-sistema-original.md`, que diz o que entra do sistema original.
-
-- **E1-03 · Modelo de domínio e ciclos de vida**
-  - **História:** Como equipe técnica, quero as entidades, as relações e os estados escritos, para que o banco nasça com as restrições certas.
-  - **O que precisa ser feito:** Precisa ser escrito `docs/modelo-de-dominio.md`, pois três mudanças das notas alteram o centro do modelo e são caras de reverter depois do primeiro dado gravado: o acesso por ID único com vários usuários no mesmo CNPJ, o carrinho salvo e editável e o comentário anônimo moderado.
-  - **Critérios de aceite:**
-    - [ ] Cada entidade tem o nome igual ao vocabulário do `CLAUDE.md` §4.
-    - [ ] Cada relação diz quantos existem de cada lado, como empresa (CNPJ) → acessos → indústrias.
-    - [ ] Cada estado de live, carrinho, pedido e comentário tem a transição, quem a faz e o que fica no histórico.
-    - [ ] O carrinho abandonado tem definição verificável: o tempo e o evento que o marcam.
-    - [ ] As respostas de P5 a P11, P16 e P17 da Parte 2 §2.5 estão escritas em `docs/modelo-de-dominio.md`, e as perguntas P9 e P10 da §2.1 têm resposta ou saem como decisão em aberto com dono.
-
 **F1.2 · Stack decidida e contrato do player validado**
-Cada camada da stack tem a escolha e a justificativa escritas, e o Panda Video foi testado antes de a sala da live ser escrita. A E1-05 pode ser feita junto com a E1-04, e o resultado dela entra no ADR-0001.
-
-- **E1-04 · Requisitos que guiam a stack e escolha da stack registrada em ADR**
-  - **História:** Como equipe técnica, quero a stack escolhida a partir de requisitos escritos, para que cada peça tenha uma justificativa que outra pessoa consiga conferir.
-  - **O que precisa ser feito:** Precisam ser escritos `docs/stack.md` e o ADR-0001, pois a troca da base do original (Supabase com segurança no banco) por uma API própria muda onde mora toda regra de acesso, e trocar uma peça depois do primeiro código custa uma migração.
-  - **Critérios de aceite:**
-    - [ ] O `docs/stack.md` tem os requisitos com valor: lives simultâneas, espectadores por live e tempo de entrega do comentário.
-    - [ ] O `docs/stack.md` tem a escolha de cada camada: web, API, banco, cache e fila, autenticação, arquivos, e-mail, WhatsApp e hospedagem.
-    - [ ] O ADR-0001 registra onde mora a regra de acesso a dados: só na API, ou na API e no banco.
-    - [ ] O ADR-0001 registra como o comentário e a vitrine chegam ao varejista em tempo real.
-    - [ ] As respostas de P12, P14 e P15 da Parte 2 §2.5 estão escritas no `docs/stack.md` e no ADR-0001, e a pergunta P13 da §2.2 tem resposta.
+O Panda Video é testado antes de a sala da live ser escrita. A escolha de cada camada da stack já está escrita no `docs/stack.md` e no ADR-0001, e o resultado da E1-05 entra no ADR-0001 por emenda de status ou por ADR novo.
 
 - **E1-05 · Teste da API do Panda Video com transmissões simultâneas**
   - **História:** Como equipe técnica, quero testar o Panda Video numa conta de teste antes de escrever a sala da live, para que a escolha do player se apoie em comportamento medido.
