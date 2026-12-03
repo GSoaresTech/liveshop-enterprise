@@ -164,7 +164,6 @@ O PDF de regras (`docs/Enterprise B2B-.pdf`) só tem conteúdo nas seções 1 a 
 | Decisão | Situação |
 | --- | --- |
 | Nome da lista de defeitos e dívida técnica no ClickUp | A definir |
-| Se a proteção da `main` vale também para o administrador do repositório. Hoje a opção que impede a exceção do administrador está desligada, e ele pode ignorar a proteção (`docs/fluxo-de-git.md` §1) | A definir pelo Tech Lead |
 
 
 ### 2.5 Respostas a registrar na E1-05

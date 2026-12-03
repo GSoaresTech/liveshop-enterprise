@@ -49,7 +49,7 @@ cp .env.example .env   # ajuste DATABASE_URL, no formato postgresql+asyncpg://..
 | Build (importa o app e gera o esquema OpenAPI) | `uv run python -c "from main import app; app.openapi()"` |
 | Aplicar as migrations | `uv run alembic upgrade head` |
 
-A verificação automática (`.github/workflows/api.yml`) roda em todo PR e em todo push na `main`, de dentro de `apps/api`: `uv lock --check`, `uv sync --frozen`, lint, formatação, tipos, teste e build, nessa ordem. O job se chama `api-checks`, e é esse nome que o Tech Lead marca como verificação obrigatória. O Python vem de `apps/api/.python-version` e as dependências vêm do `uv.lock` congelado. As dependências diretas ficam em versão exata (`==`) no `pyproject.toml`.
+A verificação automática (`.github/workflows/api.yml`) roda em todo PR e em todo push na `main`, de dentro de `apps/api`: `uv lock --check`, `uv sync --frozen`, lint, formatação, tipos, teste e build, nessa ordem. O job se chama `api-checks` e é verificação obrigatória na proteção da `main` desde 03/12/2026. O Python vem de `apps/api/.python-version` e as dependências vêm do `uv.lock` congelado. As dependências diretas ficam em versão exata (`==`) no `pyproject.toml`.
 
 O `.env` não é versionado. O `alembic.ini` não tem URL: o Alembic e a API leem `DATABASE_URL` pelo mesmo `core/settings.py`.
 
