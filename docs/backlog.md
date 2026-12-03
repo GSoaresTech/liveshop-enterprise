@@ -150,7 +150,7 @@ O PDF de regras (`docs/Enterprise B2B-.pdf`) só tem conteúdo nas seções 1 a 
 
 | # | Pergunta | O que a documentação já diz | O que depende da resposta | Resolve em |
 | --- | --- | --- | --- | --- |
-| P13 | O e-mail sai pelo Resend ou pelo Amazon SES? | O original usa Resend para e-mail. A resposta de 26/11/2026 diz que o Resend é o provável, ainda em estudo. O WhatsApp continua pela Unnichat, resposta de 26/11/2026 (`docs/inventario-do-sistema-original.md`, linha 9.3) | O envio de notificações | E1-04 |
+| | Nenhuma pergunta técnica aberta | | | |
 
 ### 2.3 Ações que dependem de terceiros
 
@@ -181,9 +181,6 @@ As respostas abaixo são finais. As de 26/11/2026 foram confirmadas pelo Tech Le
 | P9 | Quando o carrinho passa a contar como abandonado? Por qual canal vai o lembrete? | A indústria liga ou desliga o carrinho abandonado em cada live. Ligado, o carrinho conta como abandonado na metade do período entre o fim da live e o prazo da P8 (com o prazo padrão, 3 horas depois do fim da live), ou num momento que a indústria escolher antes do prazo. A indústria escolhe os canais (WhatsApp e e-mail) e o número de lembretes, e a tela mostra o custo e as consequências da escolha. O lembrete serve para o varejista finalizar o carrinho dentro do prazo da P8. O intervalo continua na §2.1. Resposta reescrita em 30/11/2026, a confirmar pelo Tech Lead | `docs/modelo-de-dominio.md` (E1-03) |
 | P10 | "Múltiplas transmissões ao vivo simultâneas" quer dizer várias lives ou vários ângulos? A conta do Panda Video é da LiveShop Turbo ou de cada indústria? | Várias lives ao mesmo tempo, de indústrias diferentes. Não são vários ângulos da mesma live. A conta do Panda Video é uma só, da LiveShop Turbo. Quem cria a live continua na §2.1 | `docs/modelo-de-dominio.md` (E1-03) e `docs/integracoes/panda-video.md` (E1-05) |
 | P11 | O comentário anônimo é anônimo para quem? Quem modera, antes ou depois de publicar? | O comentário anônimo esconde o autor só dos outros participantes da live. O moderador vê quem escreveu. Quem modera é o Admin, a equipe da LiveShop Turbo que dá assistência durante a live. A moderação acontece depois da publicação. Antes da publicação, só o filtro de palavrões e de palavras inapropriadas age. Em 30/11/2026, confirmado pelo Tech Lead em 30/11/2026: o usuário da indústria dona da live também vê o autor (`CLAUDE.md` R26) | `docs/modelo-de-dominio.md` (E1-03) |
-| P12 | A entrada do Admin e da indústria é por e-mail e senha, com o token emitido pela API própria, ou por um provedor externo? | E-mail e senha, com o JWT emitido pela API própria, é o obrigatório. Os novos usuários da indústria são cadastrados e convidados pelo Admin, como no original (`docs/inventario-do-sistema-original.md`, linhas 1.5, 2.2 e 2.3). A verificação em duas etapas e a entrada pela conta do Google (OAuth) entram se for possível, sem ser obrigatórias | `docs/stack.md` e ADR-0001 (E1-04) |
-| P14 | O servidor na AWS roda em EC2 ou em Fargate, descrito em Terraform? | Igual ao `livequevende-ecommerce`: Fargate, descrito em Terraform | `docs/stack.md` e ADR-0001 (E1-04) |
-| P15 | O Redis entra como serviço da AWS (ElastiCache)? | Não nesta versão. O Redis foi uma sugestão de `docs/notes.md` e volta a ser avaliado quando houver necessidade | `docs/stack.md` e ADR-0001 (E1-04) |
 | P16 | O varejista só entra na live em que está cadastrado, ou entra em toda live da indústria em cuja base ele está? | Só na live em que a empresa dele tem inscrição. A empresa varejista tem um cadastro só, e cada live exige uma inscrição na live, feita pelo meio que a indústria ou o representante oferecem, com a origem gravada na inscrição (`CLAUDE.md` R10 e R13). Resposta de 30/11/2026, confirmada pelo Tech Lead em 30/11/2026 | `docs/modelo-de-dominio.md` (E1-03) |
 | P17 | O combo tem lista de produtos inclusos, desconto, os dois ou nenhum? | Os dois: o combo tem produtos, e cada produto pode ter no combo um desconto próprio sobre o preço único dele (`CLAUDE.md` R14). Resposta de 30/11/2026, confirmada pelo Tech Lead em 30/11/2026 | `docs/modelo-de-dominio.md` (E1-03) |
 
@@ -229,7 +226,7 @@ Cada camada da stack tem a escolha e a justificativa escritas, e o Panda Video f
     - [ ] O `docs/stack.md` tem a escolha de cada camada: web, API, banco, cache e fila, autenticação, arquivos, e-mail, WhatsApp e hospedagem.
     - [ ] O ADR-0001 registra onde mora a regra de acesso a dados: só na API, ou na API e no banco.
     - [ ] O ADR-0001 registra como o comentário e a vitrine chegam ao varejista em tempo real.
-    - [ ] As respostas de P12, P14 e P15 da Parte 2 §2.5 estão escritas no `docs/stack.md` e no ADR-0001, e a pergunta P13 da §2.1 tem resposta.
+    - [ ] As respostas de P12, P14 e P15 da Parte 2 §2.5 estão escritas no `docs/stack.md` e no ADR-0001, e a pergunta P13 da §2.2 tem resposta.
 
 - **E1-05 · Teste da API do Panda Video com transmissões simultâneas**
   - **História:** Como equipe técnica, quero testar o Panda Video numa conta de teste antes de escrever a sala da live, para que a escolha do player se apoie em comportamento medido.
