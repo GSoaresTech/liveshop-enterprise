@@ -58,4 +58,4 @@ Os documentos e arquivos que aplicam a decisão.
 
 | ADR | Decisão | Data | Status |
 | --- | --- | --- | --- |
-| | Nenhum ADR registrado | | |
+| [ADR-0001](0001-api-propria-no-lugar-do-supabase.md) | API própria no lugar do Supabase, com a regra de acesso na API e o tempo real por eventos enviados pelo servidor | 02/12/2026 | Vigente |
