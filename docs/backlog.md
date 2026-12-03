@@ -205,18 +205,7 @@ O Panda Video é testado antes de a sala da live ser escrita. A escolha de cada 
     - [ ] O `docs/integracoes/panda-video.md` registra as rotas usadas, a autenticação, os eventos de estado da live e os limites do plano.
 
 **F1.3 · Repositório e projeto verificados**
-A `main` só recebe mudança por PR verificado, e o projeto roda na máquina de qualquer pessoa do time. A E1-07 vem antes da E1-08, pois o Docker Compose da E1-08 sobe o projeto da E1-07.
-
-- **E1-07 · Monorepo com web e API, com lint, build e teste na verificação automática**
-  - **História:** Como equipe técnica, quero o projeto criado na stack do ADR-0001 com lint, build e teste em todo PR, para que o primeiro código de produto já entre verificado.
-  - **O que precisa ser feito:** Precisa ser criada a estrutura `apps/web` (Next.js) e `apps/api` (FastAPI), cada uma com a sua verificação, pois a regra que não tem mecanismo desde o início vira exceção no código que vem depois.
-  - **Critérios de aceite:**
-    - [ ] As versões de Node e de Python estão em um arquivo só cada, e a verificação automática as lê de lá.
-    - [ ] As dependências estão em versão exata, e a verificação instala o arquivo de trava de versões congelado.
-    - [ ] A rota `/health` da API responde e tem teste.
-    - [ ] O lint, a checagem de tipos, o teste e o build da web e da API rodam em todo PR.
-    - [ ] A verificação automática está marcada como obrigatória na proteção da `main`, e o PR com a verificação reprovada não é mesclado.
-    - [ ] Os comandos estão no `README.md`.
+A `main` só recebe mudança por PR verificado, e o projeto roda na máquina de qualquer pessoa do time. O Docker Compose da E1-08 sobe a web e a API que a E1-07 criou.
 
 - **E1-08 · Ambiente local completo com Docker Compose**
   - **História:** Como equipe técnica, quero subir web, API e banco com um comando, para que qualquer pessoa do time rode e teste o projeto do mesmo jeito na máquina dela.
