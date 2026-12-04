@@ -96,12 +96,12 @@ A entrega diz o resultado, e não a atividade: "a `main` só recebe mudança por
 
 ### 1.6 ClickUp
 
-**Onde fica.** Na lista `Backlog Enterprise` do ClickUp (id `901114114159`), onde as tarefas deste projeto já estão. Essa lista também guarda as tarefas já concluídas do LiveShop Enterprise original, que têm códigos iguais aos deste projeto (`E1-01` a `E8-04` do original). A tarefa deste projeto se distingue pelo título, que é o da história neste arquivo. A pasta das listas de sprint é a pergunta da Parte 2 §2.3.
+**Onde fica.** Na lista `Backlog Enterprise` do ClickUp (id `901114114159`), onde as tarefas deste projeto já estão. Essa lista também guarda as tarefas já concluídas do LiveShop Enterprise original, que têm códigos iguais aos deste projeto (`E1-01` a `E8-04` do original). A tarefa deste projeto se distingue pelo título, que é o da história neste arquivo. As listas de sprint ficam na pasta `Sprint Enterprise`, uma lista por sprint, com o número e o período da sprint no nome (a primeira é `Sprint 1 (11/30 - 12/13)`, id `1700530000000593`).
 
 **Como a história vira tarefa:**
 
 - Uma tarefa por história. Épico e feature não viram tarefa: aparecem na descrição. O critério de aceite não vira tarefa: é item de checklist dentro dela.
-- A história nova entra na lista `Backlog Enterprise`. A história escolhida no planejamento vai para a lista da sprint.
+- A história nova entra na lista `Backlog Enterprise`. A história escolhida no planejamento vai para a lista da sprint, e a história nova que já entra na sprint em andamento é criada direto na lista dela.
 - Defeito e dívida técnica ficam em lista separada das histórias (Parte 3).
 
 **Campos da tarefa:**
@@ -155,7 +155,6 @@ O PDF de regras (`docs/Enterprise B2B-.pdf`) só tem conteúdo nas seções 1 a 
 
 | Ação | Quem faz | Quando |
 | --- | --- | --- |
-| Definir a pasta e as listas de sprint deste projeto no ClickUp | Tech Lead | Antes do planejamento da primeira sprint |
 | Abrir a conta de teste no Panda Video | Tech Lead | Antes do início da E1-05 |
 
 ### 2.4 Decisões em aberto
