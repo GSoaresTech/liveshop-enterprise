@@ -38,6 +38,15 @@ jobs:
       - name: Types
         run: uv run mypy .
 
+      - name: Start PostgreSQL
+        working-directory: .
+        run: |
+          cp .env.example .env
+          docker compose up -d --wait postgres
+
+      - name: Apply migrations
+        run: uv run alembic upgrade head
+
       - name: Test
         run: uv run pytest
 
