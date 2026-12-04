@@ -204,18 +204,6 @@ O Panda Video é testado antes de a sala da live ser escrita. A escolha de cada 
     - [ ] O atraso entre a câmera e o player está medido e registrado.
     - [ ] O `docs/integracoes/panda-video.md` registra as rotas usadas, a autenticação, os eventos de estado da live e os limites do plano.
 
-**F1.3 · Repositório e projeto verificados**
-A `main` só recebe mudança por PR verificado, e o projeto roda na máquina de qualquer pessoa do time. O Docker Compose da E1-08 sobe a web e a API que a E1-07 criou.
-
-- **E1-08 · Ambiente local completo com Docker Compose**
-  - **História:** Como equipe técnica, quero subir web, API e banco com um comando, para que qualquer pessoa do time rode e teste o projeto do mesmo jeito na máquina dela.
-  - **O que precisa ser feito:** Precisa ser criado o `compose.yaml` com os serviços do ADR-0001, pois os testes da API precisam do PostgreSQL real e o original dependia do Supabase local para isso.
-  - **Critérios de aceite:**
-    - [ ] `docker compose up` sobe web, API e PostgreSQL.
-    - [ ] As migrations do banco rodam na subida.
-    - [ ] Um teste da API roda contra o PostgreSQL do compose, na máquina e na verificação automática.
-    - [ ] O `.env.example` lista toda variável, sem valor secreto.
-
 **F1.4 · Caminho validado com o time**
 O time confirmou ou corrigiu as decisões do épico antes de os épicos de produto serem abertos. A E1-09 é a última do épico, pois revisa o que as outras decidiram.
 
