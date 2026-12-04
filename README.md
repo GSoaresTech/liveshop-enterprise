@@ -28,28 +28,79 @@ Todo documento do repositório está nesta lista. Quem cria um documento acresce
 
 Os documentos seguintes são criados pelas histórias do É1: `docs/integracoes/panda-video.md` (E1-05).
 
+## Ambiente local com Docker Compose
+
+O `compose.yaml` da raiz sobe o PostgreSQL, a API e a web com o mesmo comando em qualquer máquina do time. O que ele sobe:
+
+| Serviço | O que é | Porta na máquina |
+| --- | --- | --- |
+| `postgres` | PostgreSQL 18, imagem `postgres:18.7`, com verificação de saúde. Os dados ficam no volume `postgres-data` | `5432` |
+| `migrate` | Tarefa de uma execução só, com a imagem da API: roda `alembic upgrade head` e termina | nenhuma |
+| `api` | A API, com a imagem de `apps/api/Dockerfile`. Só sobe depois de o banco ficar saudável e de o `migrate` terminar com sucesso | `8000` |
+| `web` | A web, com a imagem de `apps/web/Dockerfile`, gerada com `output: "standalone"` | `3000` |
+
+As imagens são de produção: o código não é montado e não há recarga ao editar. Não há Redis nem processo de trabalho no compose, porque o processo de trabalho ainda não tem código. As duas imagens instalam pelo arquivo de trava congelado, rodam com um usuário sem privilégio de administrador e têm verificação de saúde própria. As portas só abrem em `127.0.0.1`.
+
+**O que precisa estar instalado:** o Docker com o Compose v2 (`docker compose`). Para rodar a API e o teste fora do contêiner, o [`uv`](https://docs.astral.sh/uv/). Para a web fora do contêiner, o Node e o `pnpm` (ver a seção Web).
+
+**Como subir:**
+
+```bash
+cp .env.example .env            # só na primeira vez; o .env não é versionado
+docker compose up -d --wait --build   # reconstrói as imagens, sobe os três serviços e espera ficarem saudáveis
+docker compose ps               # postgres, api e web saudáveis
+curl -s localhost:8000/health   # {"status":"ok"}
+```
+
+O `--build` faz o Compose reconstruir a imagem depois que o código ou um Dockerfile muda. Sem ele, o Compose reaproveita a imagem que já existe. A web abre em <http://localhost:3000>. Para ver os logs: `docker compose logs -f api`.
+
+**Como derrubar:**
+
+```bash
+docker compose down        # derruba os contêineres e mantém o banco
+docker compose down -v     # derruba tudo e apaga o volume do banco
+```
+
+**Como rodar o teste com banco:** o teste de `apps/api/tests/test_database.py` usa o `core/database.py` e a `DATABASE_URL`, confere que o banco responde e que a tabela `alembic_version` guarda a última revisão de `apps/api/migrations`. Ele sempre exige o banco e falha, com a mensagem do que fazer, quando o banco está parado. Ele leva o marcador `database`.
+
+```bash
+docker compose up -d --wait postgres          # só o banco
+cd apps/api
+uv run alembic upgrade head                   # aplica as migrations no banco da máquina
+uv run pytest                                 # todos os testes, inclusive o do banco
+uv run pytest -m "not database"               # só os que não precisam de banco
+```
+
+**Como desenvolver com recarga:** o compose não recarrega. Suba só o banco (`docker compose up -d --wait postgres`) e rode a API e a web na máquina: `uv run fastapi dev main.py` em `apps/api` e `pnpm exec next dev` em `apps/web`. A API lê a `DATABASE_URL` do `.env` da raiz.
+
+**O `.env`:** o `.env.example` da raiz lista todas as variáveis que o compose e os serviços leem. A senha de exemplo (`liveshop_local`) é só da máquina de quem desenvolve, porque a porta do banco só abre em `127.0.0.1`. Nunca grave uma credencial real nesse arquivo nem no `.env.example`, e use na senha só caracteres que cabem numa URL.
+
+**Versões:** o Python vem de `apps/api/.python-version`, que o `uv` instala sozinho no Dockerfile da API. O Node vem de `apps/web/.nvmrc`, baixado de nodejs.org e conferido pelo `SHASUMS256.txt`, e o `pnpm` vem do campo `packageManager`. O número de nenhum deles se repete no Dockerfile nem no compose. Só a versão do `uv` (`0.13.10`) aparece em dois lugares, no `api.yml` e em `apps/api/Dockerfile`, e muda nos dois juntos.
+
 ## API (`apps/api`)
 
 Requer o [`uv`](https://docs.astral.sh/uv/). O `uv` lê o Python 3.13 de `apps/api/.python-version` e baixa essa versão se ela não estiver instalada. Todos os comandos rodam de dentro de `apps/api`.
 
 ```bash
 cd apps/api
-cp .env.example .env   # ajuste DATABASE_URL, no formato postgresql+asyncpg://...
 ```
+
+A `DATABASE_URL`, no formato `postgresql+asyncpg://...`, vem do `.env` da raiz (ver o ambiente local acima).
 
 | Para quê | Comando |
 | --- | --- |
 | Instalar as dependências do `uv.lock` | `uv sync --frozen` |
 | Conferir se o `uv.lock` está em dia com o `pyproject.toml` | `uv lock --check` |
 | Rodar a API | `uv run fastapi dev main.py` |
-| Testar | `uv run pytest` |
+| Testar (o teste com banco exige o PostgreSQL do compose) | `uv run pytest` |
+| Testar só o que não precisa de banco | `uv run pytest -m "not database"` |
 | Lint | `uv run ruff check .` |
 | Formatação | `uv run ruff format --check .` |
 | Tipos | `uv run mypy .` |
 | Build (importa o app e gera o esquema OpenAPI) | `uv run python -c "from main import app; app.openapi()"` |
 | Aplicar as migrations | `uv run alembic upgrade head` |
 
-A verificação automática (`.github/workflows/api.yml`) roda em todo PR e em todo push na `main`, de dentro de `apps/api`: `uv lock --check`, `uv sync --frozen`, lint, formatação, tipos, teste e build, nessa ordem. O job se chama `api-checks` e é verificação obrigatória na proteção da `main` desde 03/12/2026. O Python vem de `apps/api/.python-version` e as dependências vêm do `uv.lock` congelado. As dependências diretas ficam em versão exata (`==`) no `pyproject.toml`.
+A verificação automática (`.github/workflows/api.yml`) roda em todo PR e em todo push na `main`, de dentro de `apps/api`: `uv lock --check`, `uv sync --frozen`, lint, formatação, tipos, o PostgreSQL do `compose.yaml` (`docker compose up -d --wait postgres`, com o `.env` copiado do `.env.example`), as migrations, teste e build, nessa ordem. O teste com banco roda, então, contra o mesmo PostgreSQL do ambiente local. O job se chama `api-checks` e é verificação obrigatória na proteção da `main` desde 03/12/2026. O Python vem de `apps/api/.python-version` e as dependências vêm do `uv.lock` congelado. As dependências diretas ficam em versão exata (`==`) no `pyproject.toml`.
 
 O `.env` não é versionado. O `alembic.ini` não tem URL: o Alembic e a API leem `DATABASE_URL` pelo mesmo `core/settings.py`.
 

@@ -9,7 +9,7 @@ ASYNC_DRIVER_PREFIX = "postgresql+asyncpg://"
 class Settings(BaseSettings):
     """Configuração lida de variáveis de ambiente, com `.env` como apoio local."""
 
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=("../../.env", ".env"), extra="ignore")
 
     database_url: str
 
