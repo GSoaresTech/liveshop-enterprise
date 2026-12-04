@@ -6,7 +6,7 @@ O projeto reescreve o LiveShop Enterprise original ([`GSoaresTech/liveshop-enter
 
 O repositório deste projeto é o [`GSoaresTech/liveshop-enterprise`](https://github.com/GSoaresTech/liveshop-enterprise): conta `GSoaresTech`, repositório `liveshop-enterprise`. Como a mudança chega à `main` está em [`docs/fluxo-de-git.md`](docs/fluxo-de-git.md).
 
-**Estado atual:** fundação do projeto. O repositório contém a documentação do produto e da stack, e a estrutura base da API (`apps/api`) e da web (`apps/web`), cada uma com a sua verificação automática. Ainda não há código de produto. As histórias abertas estão em [`docs/backlog.md`](docs/backlog.md).
+**Estado atual:** fundação do projeto. O repositório contém a documentação do produto e da stack, a estrutura base da API (`apps/api`) e da web (`apps/web`), cada uma com a sua verificação automática, e o ambiente local com Docker Compose (`compose.yaml`). Ainda não há código de produto. As histórias abertas estão em [`docs/backlog.md`](docs/backlog.md).
 
 ## Documentos
 
