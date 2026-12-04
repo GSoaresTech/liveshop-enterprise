@@ -31,3 +31,6 @@ strict = true
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+markers = [
+    "database: needs the PostgreSQL from compose.yaml (docker compose up -d --wait postgres)",
+]
