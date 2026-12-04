@@ -204,6 +204,18 @@ O Panda Video é testado antes de a sala da live ser escrita. A escolha de cada 
     - [ ] O atraso entre a câmera e o player está medido e registrado.
     - [ ] O `docs/integracoes/panda-video.md` registra as rotas usadas, a autenticação, os eventos de estado da live e os limites do plano.
 
+**F1.5 · Imagens Docker construídas em todo PR**
+Todo PR constrói as imagens da API e da web, para que um Dockerfile quebrado seja barrado antes de chegar à `main`. A E1-10 parte dos Dockerfiles que a E1-08 criou.
+
+- **E1-10 · Construção das imagens da API e da web na verificação automática**
+  - **História:** Como equipe técnica, quero que todo PR construa as imagens Docker da API e da web, para que um Dockerfile quebrado seja barrado no PR, e não descoberto por quem sobe o ambiente local.
+  - **O que precisa ser feito:** Precisa ser acrescentada a construção da imagem da API (o pacote que o contêiner roda, gerado a partir do Dockerfile) ao job `api-checks` e a da imagem da web ao job `web-checks`, pois hoje nenhum PR constrói as imagens dos Dockerfiles da E1-08 e uma mudança que os quebra passa sem aviso. Os dois jobs são verificação obrigatória na proteção da `main`, e por isso a construção entra neles sem mudar o nome deles.
+  - **Critérios de aceite:**
+    - [ ] O `api-checks` constrói a imagem de `apps/api/Dockerfile` em todo PR e em todo push na `main`.
+    - [ ] O `web-checks` constrói a imagem de `apps/web/Dockerfile` em todo PR e em todo push na `main`.
+    - [ ] Um Dockerfile com erro faz o job dele falhar no PR.
+    - [ ] Os nomes dos jobs `api-checks` e `web-checks` não mudam.
+
 **F1.4 · Caminho validado com o time**
 O time confirmou ou corrigiu as decisões do épico antes de os épicos de produto serem abertos. A E1-09 é a última do épico, pois revisa o que as outras decidiram.
 
