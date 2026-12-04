@@ -15,3 +15,4 @@
 | E1-07 | Monorepo com web e API, com lint, build e teste na verificação automática | entregue |
 | E1-08 | Ambiente local completo com Docker Compose | entregue |
 | E1-09 | Validação do caminho com o time de desenvolvimento | aberta |
+| E1-10 | Construção das imagens da API e da web na verificação automática | aberta |

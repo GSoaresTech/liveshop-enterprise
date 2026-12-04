@@ -96,12 +96,12 @@ A entrega diz o resultado, e não a atividade: "a `main` só recebe mudança por
 
 ### 1.6 ClickUp
 
-**Onde fica.** Na lista `Backlog Enterprise` do ClickUp (id `901114114159`), onde as tarefas deste projeto já estão. Essa lista também guarda as tarefas já concluídas do LiveShop Enterprise original, que têm códigos iguais aos deste projeto (`E1-01` a `E8-04` do original). A tarefa deste projeto se distingue pelo título, que é o da história neste arquivo. A pasta das listas de sprint é a pergunta da Parte 2 §2.3.
+**Onde fica.** Na lista `Backlog Enterprise` do ClickUp (id `901114114159`), onde as tarefas deste projeto já estão. Essa lista também guarda as tarefas já concluídas do LiveShop Enterprise original, que têm códigos iguais aos deste projeto (`E1-01` a `E8-04` do original). A tarefa deste projeto se distingue pelo título, que é o da história neste arquivo. As listas de sprint ficam na pasta `Sprint Enterprise`, uma lista por sprint, com o número e o período da sprint no nome (a primeira é `Sprint 1 (11/30 - 12/13)`, id `1700530000000593`).
 
 **Como a história vira tarefa:**
 
 - Uma tarefa por história. Épico e feature não viram tarefa: aparecem na descrição. O critério de aceite não vira tarefa: é item de checklist dentro dela.
-- A história nova entra na lista `Backlog Enterprise`. A história escolhida no planejamento vai para a lista da sprint.
+- A história nova entra na lista `Backlog Enterprise`. A história escolhida no planejamento vai para a lista da sprint, e a história nova que já entra na sprint em andamento é criada direto na lista dela.
 - Defeito e dívida técnica ficam em lista separada das histórias (Parte 3).
 
 **Campos da tarefa:**
@@ -123,8 +123,8 @@ Tag nova só entra quando nomeia algo que nenhuma tag existente nomeia.
 
 **Como a tarefa entra no ClickUp:**
 
-- O connector do ClickUp disponível hoje só lê tarefas. Por isso, a tarefa entra por um arquivo CSV gerado na pasta `reports/`, que não é versionada, e a importação é feita à mão. O arquivo é apagado depois da importação. A criação pela API do ClickUp passa a ser o padrão quando houver um token com permissão de criar tarefa na lista (Parte 2 §2.3).
-- O CSV tem as colunas `Task Name`, `Description`, `Tags`, `Lista` e `Checklist`, e a coluna `Lista` leva `Backlog Enterprise`. Na coluna `Checklist`, cada item fica em uma linha, tem até 100 caracteres e não leva vírgula, ponto e vírgula nem barra vertical, porque o importador do ClickUp parte o campo nesses sinais. Por isso, o item do checklist pode ser uma versão mais curta do critério, e a descrição mantém o critério completo.
+- A tarefa é criada pelo connector do ClickUp, com a conta de quem escreve a história, na mesma mudança que escreve a história: nome, descrição, estado, prioridade e responsável. O connector não cria item de checklist e não consegue pôr tag na tarefa desta lista, e por isso os critérios entram no checklist e as tags entram à mão, logo depois da criação.
+- Sem o connector, a tarefa entra por um arquivo CSV gerado na pasta `reports/`, que não é versionada, e a importação é feita à mão. O arquivo é apagado depois da importação. O CSV tem as colunas `Task Name`, `Description`, `Tags`, `Lista` e `Checklist`, e a coluna `Lista` leva `Backlog Enterprise`. Na coluna `Checklist`, cada item fica em uma linha, tem até 100 caracteres e não leva vírgula, ponto e vírgula nem barra vertical, porque o importador do ClickUp parte o campo nesses sinais. Por isso, o item do checklist pode ser uma versão mais curta do critério, e a descrição mantém o critério completo.
 
 ---
 
@@ -155,8 +155,6 @@ O PDF de regras (`docs/Enterprise B2B-.pdf`) só tem conteúdo nas seções 1 a 
 
 | Ação | Quem faz | Quando |
 | --- | --- | --- |
-| Definir a pasta e as listas de sprint deste projeto no ClickUp | Tech Lead | Antes do planejamento da primeira sprint |
-| Conseguir um token da API do ClickUp com permissão de criar tarefa na lista do projeto | Tech Lead | Antes da segunda leva de histórias |
 | Abrir a conta de teste no Panda Video | Tech Lead | Antes do início da E1-05 |
 
 ### 2.4 Decisões em aberto
@@ -203,6 +201,18 @@ O Panda Video é testado antes de a sala da live ser escrita. A escolha de cada 
     - [ ] Duas transmissões ao mesmo tempo são exibidas em duas páginas sem interferência.
     - [ ] O atraso entre a câmera e o player está medido e registrado.
     - [ ] O `docs/integracoes/panda-video.md` registra as rotas usadas, a autenticação, os eventos de estado da live e os limites do plano.
+
+**F1.5 · Imagens Docker construídas em todo PR**
+Todo PR constrói as imagens da API e da web, para que um Dockerfile quebrado seja barrado antes de chegar à `main`. A E1-10 parte dos Dockerfiles que a E1-08 criou.
+
+- **E1-10 · Construção das imagens da API e da web na verificação automática**
+  - **História:** Como equipe técnica, quero que todo PR construa as imagens Docker da API e da web, para que um Dockerfile quebrado seja barrado no PR, e não descoberto por quem sobe o ambiente local.
+  - **O que precisa ser feito:** Precisa ser acrescentada a construção da imagem da API (o pacote que o contêiner roda, gerado a partir do Dockerfile) ao job `api-checks` e a da imagem da web ao job `web-checks`, pois hoje nenhum PR constrói as imagens dos Dockerfiles da E1-08 e uma mudança que os quebra passa sem aviso. Os dois jobs são verificação obrigatória na proteção da `main`, e por isso a construção entra neles sem mudar o nome deles.
+  - **Critérios de aceite:**
+    - [ ] O `api-checks` constrói a imagem de `apps/api/Dockerfile` em todo PR e em todo push na `main`.
+    - [ ] O `web-checks` constrói a imagem de `apps/web/Dockerfile` em todo PR e em todo push na `main`.
+    - [ ] Um Dockerfile com erro faz o job dele falhar no PR.
+    - [ ] Os nomes dos jobs `api-checks` e `web-checks` não mudam.
 
 **F1.4 · Caminho validado com o time**
 O time confirmou ou corrigiu as decisões do épico antes de os épicos de produto serem abertos. A E1-09 é a última do épico, pois revisa o que as outras decidiram.
