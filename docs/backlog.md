@@ -123,8 +123,8 @@ Tag nova só entra quando nomeia algo que nenhuma tag existente nomeia.
 
 **Como a tarefa entra no ClickUp:**
 
-- O connector do ClickUp disponível hoje só lê tarefas. Por isso, a tarefa entra por um arquivo CSV gerado na pasta `reports/`, que não é versionada, e a importação é feita à mão. O arquivo é apagado depois da importação. A criação pela API do ClickUp passa a ser o padrão quando houver um token com permissão de criar tarefa na lista (Parte 2 §2.3).
-- O CSV tem as colunas `Task Name`, `Description`, `Tags`, `Lista` e `Checklist`, e a coluna `Lista` leva `Backlog Enterprise`. Na coluna `Checklist`, cada item fica em uma linha, tem até 100 caracteres e não leva vírgula, ponto e vírgula nem barra vertical, porque o importador do ClickUp parte o campo nesses sinais. Por isso, o item do checklist pode ser uma versão mais curta do critério, e a descrição mantém o critério completo.
+- A tarefa é criada pelo connector do ClickUp, com a conta de quem escreve a história, na mesma mudança que escreve a história: nome, descrição, estado, prioridade e responsável. O connector não cria item de checklist e não consegue pôr tag na tarefa desta lista, e por isso os critérios entram no checklist e as tags entram à mão, logo depois da criação.
+- Sem o connector, a tarefa entra por um arquivo CSV gerado na pasta `reports/`, que não é versionada, e a importação é feita à mão. O arquivo é apagado depois da importação. O CSV tem as colunas `Task Name`, `Description`, `Tags`, `Lista` e `Checklist`, e a coluna `Lista` leva `Backlog Enterprise`. Na coluna `Checklist`, cada item fica em uma linha, tem até 100 caracteres e não leva vírgula, ponto e vírgula nem barra vertical, porque o importador do ClickUp parte o campo nesses sinais. Por isso, o item do checklist pode ser uma versão mais curta do critério, e a descrição mantém o critério completo.
 
 ---
 
@@ -156,7 +156,6 @@ O PDF de regras (`docs/Enterprise B2B-.pdf`) só tem conteúdo nas seções 1 a 
 | Ação | Quem faz | Quando |
 | --- | --- | --- |
 | Definir a pasta e as listas de sprint deste projeto no ClickUp | Tech Lead | Antes do planejamento da primeira sprint |
-| Conseguir um token da API do ClickUp com permissão de criar tarefa na lista do projeto | Tech Lead | Antes da segunda leva de histórias |
 | Abrir a conta de teste no Panda Video | Tech Lead | Antes do início da E1-05 |
 
 ### 2.4 Decisões em aberto
